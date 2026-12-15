@@ -1,0 +1,419 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>KooJai · มื้อคุ้มใน 3 แตะ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00843d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#17261e;--mute:#5d6b63;--line:#e2e9e4;--g:#00843d;--g2:#00a651;--o:#f58220;--r:#e31837;--gs:#e5f4ec;--os:#fff1e4;--rs:#fde8ea;--sh:0 1px 2px rgba(16,40,28,.06),0 8px 24px rgba(16,40,28,.07);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1411;--card:#17201b;--ink:#e8efe9;--mute:#9aa9a0;--line:#26332c;--gs:#10301f;--os:#3a2616;--rs:#3a171b;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1411;--card:#17201b;--ink:#e8efe9;--mute:#9aa9a0;--line:#26332c;--gs:#10301f;--os:#3a2616;--rs:#3a171b;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Prompt,"Noto Sans Thai",system-ui,sans-serif;line-height:1.5;padding-bottom:env(safe-area-inset-bottom,0)}
+button{font:inherit;color:inherit}
+.top{background:linear-gradient(135deg,var(--g) 0%,var(--g2) 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 56px;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--o),#ffb15c)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border-radius:13px;background:#fff;color:var(--g);display:grid;place-items:center;font-weight:700;font-size:1.05rem;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.bar h1{font-size:1.15rem;margin:0;line-height:1.2}.bar p{margin:0;font-size:.78rem;opacity:.9}
+.theme{margin-left:auto;background:rgba(255,255,255,.18);border:0;border-radius:12px;width:40px;height:40px;cursor:pointer;font-size:1.05rem}
+.hero{max-width:1100px;margin:18px auto 0;font-size:1.5rem;font-weight:700;line-height:1.25}
+.hero small{display:block;font-size:.85rem;font-weight:400;opacity:.9;margin-top:4px}
+main{max-width:1100px;margin:-34px auto 0;padding:0 16px 28px;display:grid;gap:16px;grid-template-columns:1fr;position:relative}
+@media(min-width:900px){main{grid-template-columns:390px 1fr;align-items:start}aside{position:sticky;top:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.step b{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:.8rem;flex:none}
+.step span{font-weight:600}
+.sec+.sec{margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:.88rem;cursor:pointer;transition:.15s;min-height:40px}
+.chip:hover{border-color:var(--g)}
+.chip.on{background:var(--gs);border-color:var(--g);color:var(--g);font-weight:600}
+.chip.hal.on{background:#e3f1ff;border-color:#1769c2;color:#1769c2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.hal.on{background:#12273d;color:#7db8f5;border-color:#3b82d6}}
+:root[data-theme="dark"] .chip.hal.on{background:#12273d;color:#7db8f5;border-color:#3b82d6}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.goal{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer;transition:.15s}
+.goal .ic{font-size:1.4rem;display:block}
+.goal b{display:block;font-size:.88rem}.goal i{display:block;font-style:normal;font-size:.7rem;color:var(--mute)}
+.goal.on{border-color:var(--g);background:var(--gs);box-shadow:0 0 0 3px rgba(0,132,61,.12)}
+.goal.on b{color:var(--g)}
+details{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+summary{cursor:pointer;font-size:.88rem;color:var(--mute);list-style:none}
+summary::-webkit-details-marker{display:none}summary::before{content:"⚙ "}
+.row{display:flex;justify-content:space-between;align-items:center}
+label.l{display:block;font-weight:600;font-size:.85rem;margin-top:12px}
+.val{color:var(--g);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--g);height:32px}
+.note{margin-top:12px;font-size:.74rem;color:var(--mute);background:var(--bg);border-radius:12px;padding:8px 10px}
+.sets{display:grid;gap:14px}
+.set{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.set:nth-child(2){animation-delay:.06s}.set:nth-child(3){animation-delay:.12s}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.rank{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--os);color:var(--o)}
+.rank.best{background:var(--g);color:#fff}
+.set h3{margin:6px 0 0;font-size:1.02rem}
+.price{text-align:right;font-weight:700;font-size:1.6rem;line-height:1;color:var(--g)}
+.price small{display:block;font-size:.72rem;font-weight:400;color:var(--mute);margin-top:4px}
+.meter{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin:12px 0 4px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g2),var(--o))}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0;text-align:center}
+.stats div{background:var(--bg);border-radius:12px;padding:8px 2px;font-size:.7rem;color:var(--mute)}.stats b{display:block;font-size:1rem;color:var(--ink)}
+.item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.item:last-of-type{border-bottom:0}
+.tag{font-size:.68rem;border-radius:6px;padding:1px 7px;margin-left:4px;white-space:nowrap;display:inline-block}
+.tt{background:var(--bg);color:var(--mute);margin:0 6px 0 0}.ty{background:#ffe14d;color:#4a3b00}.te{background:var(--gs);color:var(--g)}.th{background:var(--os);color:var(--o)}.tl{background:#e3f1ff;color:#1769c2}
+.sub{color:var(--mute);font-size:.78rem;display:block}
+.old{text-decoration:line-through;color:var(--mute);font-size:.76rem;margin-right:4px}
+.eco{background:var(--gs);border-radius:14px;padding:10px 12px;font-size:.82rem;margin-top:10px}
+.eco label{display:flex;gap:8px;align-items:center;margin:6px 0 0;cursor:pointer}
+.eco input{width:18px;height:18px;accent-color:var(--g)}
+.acts{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;border:0;border-radius:12px;padding:11px;font-weight:600;cursor:pointer;background:var(--g);color:#fff}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.save{font-size:.78rem;color:var(--o);font-weight:600;margin-top:6px}
+.empty{color:var(--mute);text-align:center;padding:40px 12px}
+.halalbox{background:#e3f1ff;color:#0f4c8a;border-radius:14px;padding:10px 12px;font-size:.78rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .halalbox{background:#12273d;color:#a8d0f8}}
+:root[data-theme="dark"] .halalbox{background:#12273d;color:#a8d0f8}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#17261e;color:#fff;padding:10px 18px;border-radius:99px;font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{max-width:1100px;margin:0 auto 28px;padding:0 20px;color:var(--mute);font-size:.74rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="bar">
+    <div class="mark">KJ</div>
+    <div><h1>KooJai</h1><p>สาขานำร่อง (ต้นแบบ) · มีสินค้า <span id="cnt"></span> รายการ</p></div>
+    <button class="theme" id="theme" aria-label="สลับโหมดมืด/สว่าง">🌙</button>
+  </div>
+  <div class="hero">มื้อคุ้มใน 3 แตะ<small>บอกงบ บอกเป้าหมาย แล้วหยิบได้เลย</small></div>
+</div>
+
+<main>
+<aside class="card">
+  <div class="sec">
+    <div class="step"><b>1</b><span>งบวันนี้</span><span class="val" id="vb" style="margin-left:auto"></span></div>
+    <div class="chips" id="budgets"></div>
+  </div>
+  <div class="sec">
+    <div class="step"><b>2</b><span>เป้าหมาย</span></div>
+    <div class="goals" id="goals">
+      <button class="goal on" data-g="value"><span class="ic">🍚</span><b>อิ่มคุ้ม</b><i>พลังงานต่อบาทสูง</i></button>
+      <button class="goal" data-g="protein"><span class="ic">💪</span><b>โปรตีนสูง</b><i>30 g ขึ้นไป</i></button>
+      <button class="goal" data-g="light"><span class="ic">🥗</span><b>เบาพุง</b><i>เบา ไม่หนักท้อง</i></button>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="step"><b>3</b><span>ความต้องการเพิ่มเติม</span></div>
+    <div class="chips" id="prefs">
+      <button class="chip hal" data-p="halal" aria-pressed="false">☪ ฮาลาล</button>
+      <button class="chip" data-p="veg" aria-pressed="false">🌱 มังสวิรัติ</button>
+      <button class="chip" data-p="nopork" aria-pressed="false">ไม่ทานหมู</button>
+      <button class="chip" data-p="rice" aria-pressed="false">ต้องมีข้าว</button>
+      <button class="chip" data-p="eco" aria-pressed="false">♻ เน้นลดขยะ</button>
+    </div>
+  </div>
+  <details>
+    <summary>ปรับละเอียด (งบ แคลอรี โปรตีน)</summary>
+    <label class="l"><span class="row">งบประมาณ <span class="val" id="vb2"></span></span></label>
+    <input type="range" id="budget" min="40" max="200" step="5" value="70">
+    <label class="l"><span class="row">แคลอรีไม่เกิน <span class="val" id="vk"></span></span></label>
+    <input type="range" id="kcal" min="250" max="1000" step="50" value="750">
+    <label class="l"><span class="row">โปรตีนอย่างน้อย <span class="val" id="vp"></span></span></label>
+    <input type="range" id="prot" min="0" max="60" step="5" value="15">
+  </details>
+  <div class="note">จัดเซตด้วยกฎคัดกรองจากราคา แคลอรี และโปรตีน จึงตรวจสอบย้อนหลังได้ ไม่ใช่คำแนะนำทางการแพทย์</div>
+</aside>
+
+<section id="out" aria-live="polite"></section>
+</main>
+<footer>ต้นแบบ (Prototype) · ราคาและโภชนาการเป็นค่าประมาณจากข้อมูลบนเว็บไซต์ในไทย อาจต่างจากสินค้าจริงในสาขา · ป้ายเหลืองจำลองลด 30% · ตัวกรองฮาลาลไม่ใช่การรับรอง โปรดดูตราฮาลาลบนบรรจุภัณฑ์</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// ชื่อ|ราคา|kcal|โปรตีน|ชิ้นพลาสติก|ใช้ช้อน|ประเภท m/s/d|แท็ก
+// y=ป้ายเหลือง e=ลดบรรจุภัณฑ์ h=สุขภาพ pork=มีหมู veg=มังสวิรัติ(นม/ไข่ได้) rice=มีข้าว
+// nh=ส่วนผสมเสี่ยงต่อฮาลาล (เช่น มิริน เจลาติน น้ำมันหมู หรือต้องตรวจ) จึงไม่ถูกเลือกเมื่อเปิดโหมดฮาลาล
+const RAW=`ข้าวไรซ์เบอร์รี่อกไก่ย่าง|49|260|20|2|1|m|h rice
+ข้าวกะเพราไก่ไข่ดาว|45|520|22|2|1|m|rice
+ข้าวกะเพราหมูสับ|45|540|20|2|1|m|pork rice
+ข้าวผัดหมู|39|480|15|2|1|m|pork rice
+ข้าวผัดกุ้ง|45|470|16|2|1|m|rice
+ข้าวผัดปู|49|460|15|2|1|m|rice y
+ข้าวผัดผักรวมเต้าหู้|45|350|14|2|1|m|h veg rice
+ข้าวหมูกระเทียม|45|520|21|2|1|m|pork rice
+ข้าวไก่กระเทียม|45|500|22|2|1|m|rice
+ข้าวผัดพริกแกงไก่|45|490|19|2|1|m|rice
+ข้าวผัดพริกแกงหมู|45|510|18|2|1|m|pork rice y
+ข้าวแกงเขียวหวานไก่|49|530|18|2|1|m|rice
+ข้าวพะแนงหมู|49|560|17|2|1|m|pork rice
+ข้าวมันไก่|45|560|21|2|1|m|rice
+ข้าวหมูแดง|45|540|20|2|1|m|pork rice
+ข้าวหน้าไก่เทอริยากิ|55|520|24|2|1|m|rice nh
+ข้าวหน้าแซลมอนย่าง|69|450|22|2|1|m|h rice
+ข้าวกล้องไก่ย่างพริกไทยดำ|55|380|24|2|1|m|h rice
+ข้าวไข่เจียวหมูสับ|35|520|16|2|1|m|pork rice y
+ข้าวต้มหมู (ถ้วย)|35|260|12|2|1|m|pork rice
+โจ๊กหมู (ถ้วย)|25|220|8|2|1|m|pork
+ข้าวหน้าหมูทงคัตสึ|59|650|23|2|1|m|pork rice
+ข้าวคลุกกะปิ|45|540|14|2|1|m|pork rice
+ข้าวผัดอเมริกัน|49|620|18|2|1|m|pork rice
+ข้าวเหนียวหมูทอด|35|450|17|1|0|m|pork rice
+สปาเก็ตตี้ขี้เมาไก่|49|450|18|2|1|m|y
+สปาเก็ตตี้คาโบนาร่า|49|560|16|2|1|m|pork
+สปาเก็ตตี้ซอสมะเขือเทศ|45|420|12|2|1|m|veg
+ผัดไทยกุ้ง|45|500|15|2|1|m|
+ราดหน้าหมู|45|430|14|2|1|m|pork
+ผัดซีอิ๊วหมู|45|540|16|2|1|m|pork y
+มักกะโรนีอบชีส|49|480|17|2|1|m|pork
+บะหมี่กึ่งสำเร็จรูปคัพ|20|300|6|2|1|m|
+บะหมี่ต้มยำกุ้งคัพ|22|310|6|2|1|m|
+วุ้นเส้นคัพ|25|160|2|2|1|m|h
+สลัดอกไก่พร้อมน้ำสลัด|55|220|20|2|1|m|h
+ยำวุ้นเส้นกุ้ง|45|220|12|2|1|m|h
+แซนด์วิชทูน่า|29|280|12|1|0|m|y
+แซนด์วิชแฮมชีส|25|290|11|1|0|m|pork y
+แซนด์วิชไข่|25|300|11|1|0|m|veg
+แซนด์วิชอกไก่โฮลวีต|35|260|17|1|0|m|h
+แซนด์วิชหมูหยอง|25|310|9|1|0|m|pork
+โฮลวีตแซนด์วิชไข่ปูอัด|35|270|13|1|0|m|h y
+ข้าวปั้นแซลมอน|25|180|5|1|0|m|y
+ข้าวปั้นทูน่ามายอ|25|200|5|1|0|m|
+ข้าวปั้นไก่เทอริยากิ|25|190|6|1|0|m|nh
+ซาลาเปาหมูสับ|20|220|8|1|0|m|pork
+ซาลาเปาหมูแดง|20|230|7|1|0|m|pork
+ซาลาเปาครีม|15|200|4|1|0|m|veg nh
+ขนมจีบกุ้ง (6 ชิ้น)|35|240|12|1|1|m|nh
+เกี๊ยวซ่าหมู|39|320|13|2|1|m|pork
+ครัวซองต์แฮมชีส|35|340|11|1|0|m|pork
+โตเกียวไส้ไก่|20|250|7|1|0|m|
+พิซซ่าถาดเล็ก|59|520|20|2|0|m|pork
+ข้าวไก่ทอดกระเทียม|45|540|22|2|1|m|rice
+ข้าวผัดไก่|39|470|16|2|1|m|rice
+ข้าวแกงกะหรี่ไก่|49|560|18|2|1|m|rice nh
+ข้าวแกงมัสมั่นไก่|49|580|19|2|1|m|rice
+ข้าวหน้าไก่คาราเกะ|55|580|23|2|1|m|rice
+ข้าวไก่ย่างซีอิ๊ว|49|470|24|2|1|m|rice
+ข้าวปลาซาบะย่าง|59|480|22|2|1|m|h rice
+ข้าวไข่ข้นกุ้ง|55|450|18|2|1|m|rice
+ข้าวผัดทูน่า|45|460|17|2|1|m|rice
+ข้าวผัดกะเพราเต้าหู้|45|420|15|2|1|m|h veg rice
+ข้าวต้มปลา (ถ้วย)|35|240|11|2|1|m|rice
+ข้าวต้มไก่ (ถ้วย)|35|250|12|2|1|m|rice
+โจ๊กไก่ (ถ้วย)|25|210|9|2|1|m|
+ข้าวโอ๊ตพร้อมทานรสธรรมชาติ|29|160|6|1|1|m|h veg
+สลัดไก่ย่าง|59|260|22|2|1|m|h
+สลัดทูน่า|55|230|18|2|1|m|h
+แซนด์วิชไก่ย่าง|35|290|16|1|0|m|h
+แซนด์วิชทูน่าโฮลวีต|35|270|15|1|0|m|h
+แซนด์วิชผักรวมไข่|35|250|11|1|0|m|h veg
+ข้าวปั้นไข่เจียว|25|190|6|1|0|m|veg
+ข้าวปั้นแซลมอนย่าง|29|190|7|1|0|m|
+ขนมปังไส้ทูน่า|20|230|9|1|0|m|
+ขนมปังไส้ไก่|20|240|9|1|0|m|
+บะหมี่ไก่ตุ๋นคัพ|25|290|7|2|1|m|
+ก๋วยเตี๋ยวไก่คัพ|25|270|6|2|1|m|
+อกไก่นุ่มรสธรรมชาติ|40|120|22|1|0|s|h
+อกไก่นุ่มรสพริกไทยดำ|40|125|22|1|0|s|h
+อกไก่นุ่มรสต้มยำ|40|125|21|1|0|s|h y
+ไส้กรอกอกไก่|35|140|18|1|0|s|h
+ไส้กรอกหมูจัมโบ้|25|200|8|1|0|s|pork
+ไส้กรอกชีส|25|210|7|1|0|s|pork
+ไข่ต้ม 2 ฟอง|20|140|12|1|0|s|h e veg
+ไข่ต้มยางมะตูม 2 ฟอง|22|140|12|1|0|s|h veg
+ไข่ตุ๋นคัพ|25|90|7|1|1|s|h y
+ไข่ตุ๋นญี่ปุ่น|29|100|8|1|1|s|h
+ทูน่าในน้ำแร่ (กระป๋อง)|35|80|16|0|1|s|h e
+ปลาซาร์ดีนกระป๋อง|25|180|14|0|1|s|e
+เต้าหู้ไข่นึ่ง|25|110|8|1|1|s|h veg
+นักเก็ตไก่ (5 ชิ้น)|35|250|12|1|0|s|
+ไก่ทอดน่อง|29|230|16|1|0|s|
+ลูกชิ้นปลาเสียบไม้|20|120|8|1|0|s|y nh
+หมูปิ้ง (2 ไม้)|20|200|10|1|0|s|pork
+สลัดผักรวม|39|80|3|2|1|s|h veg
+สลัดผักกุ้ง|49|120|10|2|1|s|h
+ผักลวกจิ้มน้ำพริก|35|90|3|2|1|s|h veg
+ผลไม้ตัดรวม|29|90|1|1|1|s|h veg y
+แตงโมตัด|25|60|1|1|1|s|h veg y
+สับปะรดตัด|25|70|1|1|1|s|h veg
+ฝรั่งตัด|25|70|2|1|1|s|h veg
+มะม่วงตัด|35|120|1|1|1|s|h veg
+กล้วยหอม 1 ลูก|15|105|1|0|0|s|h e veg
+แอปเปิ้ล 1 ลูก|20|95|0|0|0|s|h e veg
+ส้ม 2 ลูก|25|90|2|1|0|s|h veg
+ข้าวโพดต้ม|25|120|4|1|0|s|veg e
+มันหวานญี่ปุ่นเผา|35|160|2|1|0|s|h veg
+โยเกิร์ตกรีก|35|110|10|1|1|s|h veg
+โยเกิร์ตรสธรรมชาติ|15|90|4|1|1|s|h veg
+อัลมอนด์อบ (ซองเล็ก)|25|170|6|1|0|s|h veg
+ถั่วลิสงอบ|15|160|7|1|0|s|veg
+สาหร่ายอบ|20|50|2|1|0|s|veg
+มันฝรั่งทอด (ซองเล็ก)|20|160|2|1|0|s|veg
+โปรตีนบาร์|45|200|20|1|0|s|h
+ขนมปังโฮลวีต (2 แผ่น)|12|140|5|1|0|s|h veg
+บราวนี่|25|230|3|1|0|s|veg y nh
+เค้กกล้วยหอม|20|200|3|1|0|s|veg y nh
+คัสตาร์ดพุดดิ้ง|25|160|4|1|1|s|veg nh
+เยลลี่บุก|15|20|0|1|0|s|h veg nh
+ซุปมิโซะคัพ|20|40|3|1|1|s|veg nh
+ซุปข้าวโพดคัพ|25|110|2|1|1|s|veg
+ไก่ย่างเสียบไม้ (2 ไม้)|25|180|14|1|0|s|
+ไก่อบสมุนไพร (ชิ้น)|35|150|20|1|0|s|h
+ปีกไก่ทอด (3 ชิ้น)|35|280|16|1|0|s|
+เต้าหู้ทอด|20|180|9|1|0|s|veg
+เต้าหู้ขาวอ่อนเย็น|15|70|8|1|1|s|h veg
+ไข่ต้ม 1 ฟอง|10|70|6|1|0|s|h veg e
+ปลาหมึกอบ|25|90|10|1|0|s|
+ปลาเส้นทอด|15|120|5|1|0|s|
+แครกเกอร์ธัญพืช|15|110|2|1|0|s|h veg
+ธัญพืชอัดแท่ง|25|140|3|1|0|s|veg
+ถั่วอบรวม (ซองเล็ก)|25|150|5|1|0|s|h veg
+เมล็ดทานตะวันอบ|15|120|5|1|0|s|h veg
+แอปเปิ้ลอบกรอบ|20|80|0|1|0|s|h veg
+ผักสลัดถ้วยเล็ก|25|40|2|2|1|s|h veg
+แคร์รอตแท่งพร้อมทาน|20|40|1|1|0|s|h veg
+กล้วยน้ำว้า|10|90|1|0|0|s|h e veg
+นมจืด UHT (กล่องกระดาษ)|15|140|7|0|0|d|e veg
+นมจืดพาสเจอร์ไรส์|16|130|7|1|0|d|veg
+นมรสช็อกโกแลต|15|170|6|0|0|d|e veg
+นมถั่วเหลืองหวานน้อย|15|120|7|0|0|d|h e veg
+นมถั่วเหลืองไม่มีน้ำตาล|15|90|7|0|0|d|h e veg
+นมอัลมอนด์ไม่หวาน|25|40|1|0|0|d|h e veg
+นมข้าวโอ๊ต|25|120|2|0|0|d|h e veg
+นมโปรตีนสูงไม่เติมน้ำตาล|25|140|14|0|0|d|h e veg
+นมโปรตีนรสช็อกโกแลต|35|180|20|1|0|d|h veg
+นมเปรี้ยวขวดเล็ก|10|70|1|1|0|d|veg
+น้ำเปล่า 600 ml|7|0|0|1|0|d|veg
+น้ำแร่ธรรมชาติ|12|0|0|1|0|d|veg
+ชาเขียวไม่มีน้ำตาล|20|0|0|1|0|d|h veg
+ชาเขียวน้ำผึ้งมะนาว|20|120|0|1|0|d|veg
+กาแฟดำกระป๋อง|17|10|0|0|0|d|e veg
+กาแฟเย็นกระป๋อง|17|110|2|0|0|d|e veg
+อเมริกาโน่ใส่แก้วส่วนตัว|35|10|0|0|0|d|e veg
+ลาเต้ใส่แก้วส่วนตัว|45|150|7|0|0|d|e veg
+น้ำส้ม 100%|25|110|1|0|0|d|h e veg
+น้ำผักผลไม้รวม 100%|25|100|1|0|0|d|h e veg
+น้ำมะพร้าว|25|60|0|1|0|d|h veg
+เครื่องดื่มเกลือแร่|15|60|0|1|0|d|veg
+ชาไทยกล่อง|15|160|2|0|0|d|e veg
+น้ำอัดลมกระป๋อง|17|140|0|0|0|d|e veg
+น้ำอัดลมไม่มีน้ำตาล|17|0|0|0|0|d|e veg
+คอมบูชะ|35|30|0|1|0|d|h veg y nh
+นมจืดไขมันต่ำ (กล่อง)|16|100|7|0|0|d|h e veg
+นมแคลเซียมสูง|16|120|7|0|0|d|e veg
+น้ำเก๊กฮวยไม่ใส่น้ำตาล|15|5|0|1|0|d|h veg
+น้ำมะนาวโซดา|15|60|0|1|0|d|veg
+ชาดำเลมอน|20|90|0|1|0|d|veg
+ชาอู่หลงไม่หวาน|20|0|0|1|0|d|h veg
+น้ำอัญชันมะนาว|20|60|0|1|0|d|veg
+เครื่องดื่มมอลต์ UHT|15|150|5|0|0|d|e veg
+คาปูชิโน่ใส่แก้วส่วนตัว|40|120|5|0|0|d|e veg
+ชาเขียวนมใส่แก้วส่วนตัว|40|140|5|0|0|d|e veg
+น้ำโซดา|8|0|0|1|0|d|veg
+น้ำแอปเปิ้ล 100%|25|110|0|0|0|d|h e veg`;
+
+const P=RAW.trim().split("\n").map(l=>{
+  const[n,p,k,pr,pk,sp,t,tg=""]=l.split("|"),T=tg.split(" "),y=T.includes("y");
+  return{n,orig:+p,p:y?Math.round(p*.7):+p,k:+k,pr:+pr,pk:+pk,sp:+sp,t,y,
+    e:T.includes("e"),h:T.includes("h"),pork:T.includes("pork"),veg:T.includes("veg"),rice:T.includes("rice"),nh:T.includes("nh")}
+});
+
+const $=id=>document.getElementById(id);
+$("cnt").textContent=P.length;
+
+// ---------- state ----------
+const GOALS={
+  value:{k:750,p:15,wv:1,wp:.3,wl:0,min:.55},
+  protein:{k:700,p:30,wv:.2,wp:1,wl:0,min:.5},
+  light:{k:450,p:12,wv:.1,wp:.3,wl:1,min:.35}
+};
+const st={budget:70,goal:"value",kcal:750,prot:15,prefs:new Set()};
+let cur=[];
+
+// ---------- UI wiring ----------
+const BUDGETS=[50,70,100,150];
+$("budgets").innerHTML=BUDGETS.map(b=>`<button class="chip" data-b="${b}">${b} ฿</button>`).join("");
+function sync(){
+  $("vb").textContent=st.budget+" ฿";$("vb2").textContent=st.budget+" ฿";
+  $("vk").textContent=st.kcal+" kcal";$("vp").textContent=st.prot+" g";
+  $("budget").value=st.budget;$("kcal").value=st.kcal;$("prot").value=st.prot;
+  document.querySelectorAll("#budgets .chip").forEach(c=>c.classList.toggle("on",+c.dataset.b===st.budget));
+  document.querySelectorAll(".goal").forEach(c=>c.classList.toggle("on",c.dataset.g===st.goal));
+  document.querySelectorAll("#prefs .chip").forEach(c=>{const on=st.prefs.has(c.dataset.p);c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)});
+}
+let timer;const run=()=>{sync();clearTimeout(timer);timer=setTimeout(plan,60)};
+$("budgets").onclick=e=>{const b=e.target.closest("[data-b]");if(b){st.budget=+b.dataset.b;run()}};
+$("goals").onclick=e=>{const g=e.target.closest("[data-g]");if(g){st.goal=g.dataset.g;st.kcal=GOALS[st.goal].k;st.prot=GOALS[st.goal].p;run()}};
+$("prefs").onclick=e=>{const c=e.target.closest("[data-p]");if(!c)return;const p=c.dataset.p;st.prefs.has(p)?st.prefs.delete(p):st.prefs.add(p);run()};
+["budget","kcal","prot"].forEach(i=>$(i).oninput=()=>{st[i==="prot"?"prot":i]=+$(i).value;run()});
+$("theme").onclick=()=>{const d=document.documentElement,dark=(d.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark";d.dataset.theme=dark?"light":"dark";$("theme").textContent=dark?"🌙":"☀️"};
+
+// ---------- planner ----------
+function plan(){
+  const B=st.budget,K=st.kcal,Pm=st.prot,G=GOALS[st.goal],pf=st.prefs;
+  const halal=pf.has("halal"),eco=pf.has("eco"),w=eco?2:1,noPork=pf.has("nopork")||halal;
+  const pool=P.filter(x=>!(noPork&&x.pork)&&!(halal&&x.nh)&&!(pf.has("veg")&&!x.veg)&&x.p<=B&&x.k<=K);
+  pool.forEach(x=>x.is=w*x.e*.6+x.y*.8+x.h*(st.goal==="light"?.8:.4)-x.pk*.3*w);
+  const top=(t,n,f=()=>true)=>pool.filter(x=>x.t==t&&f(x)).sort((a,b)=>(b.is+b.pr/15*G.wp)-(a.is+a.pr/15*G.wp)).slice(0,n);
+  const M=top("m",28,x=>!pf.has("rice")||x.rice),Sd=top("s",30),D=[null,...top("d",14)];
+  const SS=[[]];Sd.forEach((a,i)=>{SS.push([a]);for(let j=i+1;j<Sd.length;j++)SS.push([a,Sd[j]])});
+  const res=[];
+  for(const m of M)for(const ss of SS)for(const d of D){
+    const c=[m,...ss];if(d)c.push(d);if(c.length<2)continue;
+    let p=0,k=0,pr=0,s=0,h=0;
+    for(const x of c){p+=x.p;k+=x.k;pr+=x.pr;s+=x.is;h+=x.h?1:0}
+    if(p>B||k>K||k<K*G.min||pr<Pm)continue;
+    res.push({c,p,k,pr,s:s+G.wv*(k/K)+G.wp*(pr/Math.max(Pm,10))+G.wl*h*.5+(B-p)/B*.25});
+  }
+  res.sort((a,b)=>b.s-a.s);
+  const pick=[],used=new Set();
+  for(const t of res){if(!used.has(t.c[0].n)){used.add(t.c[0].n);pick.push(t)}if(pick.length==3)break}
+  pick.forEach(t=>{t.pk=t.sp=t.y=t.save=0;t.c.forEach(x=>{t.pk+=x.pk;t.sp+=x.sp;t.y+=x.y?1:0;t.save+=x.y?x.orig-x.p:0})});
+  cur=pick;render(pick,B,halal);
+}
+
+// ---------- render ----------
+const NAMES=["เซตแนะนำอันดับ 1","เซตทางเลือกที่ 2","เซตทางเลือกที่ 3"];
+const TY={m:"มื้อหลัก",s:"ของเสริม",d:"เครื่องดื่ม"};
+function tip(t){const a=[];a.push(t.sp?"ใช้ช้อนส่วนตัว หรือรับช้อนแค่ 1 คันสำหรับทั้งเซต":"ทุกรายการทานได้ทันทีโดยไม่ต้องใช้ช้อน");if(t.c.length<=3)a.push("ถือกลับได้โดยไม่ต้องใช้ถุง");if(t.y)a.push(`ช่วยระบายสินค้าใกล้หมดอายุ ${t.y} ชิ้น`);return a.join(" · ")}
+function render(sets,B,halal){
+  const hb=halal?'<div class="halalbox">☪ โหมดฮาลาลคัดสินค้าที่ไม่มีหมูและไม่มีส่วนผสมเสี่ยงตามชื่อสินค้าเท่านั้น <b>ไม่ใช่การรับรอง</b> กรุณาตรวจตราฮาลาลบนบรรจุภัณฑ์ก่อนซื้อทุกครั้ง</div>':"";
+  if(!sets.length){$("out").innerHTML=hb+'<div class="card empty">ยังหาเซตที่ตรงเงื่อนไขไม่ได้<br>ลองเพิ่มงบ เพิ่มแคลอรี หรือลดเป้าโปรตีนดูนะ</div>';return}
+  $("out").innerHTML=hb+'<div class="sets" style="margin-top:'+(halal?12:0)+'px">'+sets.map((t,i)=>`<div class="card set">
+<div class="hd"><div><span class="rank ${i==0?"best":""}">${i==0?"แนะนำ":"ทางเลือก"}</span><h3>${NAMES[i]}</h3></div><div class="price">${t.p}฿<small>เหลืองบ ${B-t.p} ฿ · ${t.c.length} รายการ</small></div></div>
+<div class="meter" title="ใช้งบไป ${Math.round(t.p/B*100)}%"><i style="width:${Math.min(100,Math.round(t.p/B*100))}%"></i></div>
+<div class="stats"><div><b>${t.k}</b>kcal</div><div><b>${t.pr}g</b>โปรตีน</div><div><b>${t.pk}</b>ชิ้นพลาสติก</div><div><b>${t.y}</b>ป้ายเหลือง</div></div>
+${t.c.map(x=>`<div class="item"><span><span class="tag tt">${TY[x.t]}</span>${x.n}${x.y?'<span class="tag ty">ป้ายเหลือง</span>':""}${x.e?'<span class="tag te">ลดบรรจุภัณฑ์</span>':""}${x.h?'<span class="tag th">สุขภาพ</span>':""}${halal?'<span class="tag tl">ตรวจตราฮาลาล</span>':""}<span class="sub">พลังงาน ${x.k} kcal · โปรตีน ${x.pr} g</span></span><span>${x.y?`<span class="old">${x.orig}</span>`:""}${x.p}฿</span></div>`).join("")}
+${t.save?`<div class="save">ประหยัดจากป้ายเหลืองได้ ${t.save} ฿</div>`:""}
+<div class="eco"><b>ทานแบบรักษ์โลก:</b> ${tip(t)}
+<label><input type="checkbox"> ไม่รับถุง${t.sp?" และช้อนส้อม":""} (ช่วยลดขยะพลาสติกได้ ${1+t.sp} ชิ้น)</label></div>
+<div class="acts"><button class="btn" data-copy="${i}">บันทึกรายการไว้ไปหยิบของ</button></div>
+</div>`).join("")+"</div>";
+}
+
+// ---------- copy ----------
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),1800)}
+$("out").onclick=e=>{
+  const b=e.target.closest("[data-copy]");if(!b)return;
+  const t=cur[+b.dataset.copy];
+  const txt=`KooJai ${NAMES[+b.dataset.copy]}\n`+t.c.map(x=>`• ${x.n} ${x.p}฿`).join("\n")+`\nรวม ${t.p}฿ · ${t.k} kcal · โปรตีน ${t.pr} g`;
+  const ok=()=>toast("คัดลอกรายการแล้ว"),fb=()=>{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(_){toast("คัดลอกไม่สำเร็จ")}a.remove()};
+  navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,fb):fb();
+};
+
+run();
+</script>
+</body>
+</html>
+
+</body></html>
