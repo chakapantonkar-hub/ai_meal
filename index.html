@@ -116,11 +116,12 @@ footer{max-width:1100px;margin:0 auto 28px;padding:0 20px;color:var(--mute);font
   <div class="sec">
     <div class="step"><b>3</b><span>ความต้องการเพิ่มเติม</span></div>
     <div class="chips" id="prefs">
-      <button class="chip hal" data-p="halal" aria-pressed="false">☪ ฮาลาล</button>
-      <button class="chip" data-p="veg" aria-pressed="false">🌱 มังสวิรัติ</button>
+      <button class="chip hal" data-p="halal" aria-pressed="false">☪️ ฮาลาล</button>
+      <button class="chip" data-p="veg" aria-pressed="false">🌿 มังสวิรัติ</button>
       <button class="chip" data-p="nopork" aria-pressed="false">ไม่ทานหมู</button>
       <button class="chip" data-p="rice" aria-pressed="false">ต้องมีข้าว</button>
-      <button class="chip" data-p="eco" aria-pressed="false">♻ เน้นลดขยะ</button>
+      <button class="chip" data-p="noyellow" aria-pressed="false">เฉพาะราคาปกติ</button>
+      <button class="chip" data-p="eco" aria-pressed="false">♻️ เน้นลดขยะ</button>
     </div>
   </div>
   <details>
@@ -361,9 +362,10 @@ $("theme").onclick=()=>{const d=document.documentElement,dark=(d.dataset.theme||
 // ---------- planner ----------
 function plan(){
   const B=st.budget,K=st.kcal,Pm=st.prot,G=GOALS[st.goal],pf=st.prefs;
-  const halal=pf.has("halal"),eco=pf.has("eco"),w=eco?2:1,noPork=pf.has("nopork")||halal;
-  const pool=P.filter(x=>!(noPork&&x.pork)&&!(halal&&x.nh)&&!(pf.has("veg")&&!x.veg)&&x.p<=B&&x.k<=K);
-  pool.forEach(x=>x.is=w*x.e*.6+x.y*.8+x.h*(st.goal==="light"?.8:.4)-x.pk*.3*w);
+  const halal=pf.has("halal"),eco=pf.has("eco"),w=eco?2:1,noPork=pf.has("nopork")||halal,noYellow=pf.has("noyellow");
+  const priceOf=x=>noYellow?x.orig:x.p;
+  const pool=P.filter(x=>!(noPork&&x.pork)&&!(halal&&x.nh)&&!(pf.has("veg")&&!x.veg)&&priceOf(x)<=B&&x.k<=K);
+  pool.forEach(x=>x.is=w*x.e*.6+(noYellow?0:x.y*.8)+x.h*(st.goal==="light"?.8:.4)-x.pk*.3*w);
   const top=(t,n,f=()=>true)=>pool.filter(x=>x.t==t&&f(x)).sort((a,b)=>(b.is+b.pr/15*G.wp)-(a.is+a.pr/15*G.wp)).slice(0,n);
   const M=top("m",28,x=>!pf.has("rice")||x.rice),Sd=top("s",30),D=[null,...top("d",14)];
   const SS=[[]];Sd.forEach((a,i)=>{SS.push([a]);for(let j=i+1;j<Sd.length;j++)SS.push([a,Sd[j]])});
@@ -371,29 +373,29 @@ function plan(){
   for(const m of M)for(const ss of SS)for(const d of D){
     const c=[m,...ss];if(d)c.push(d);if(c.length<2)continue;
     let p=0,k=0,pr=0,s=0,h=0;
-    for(const x of c){p+=x.p;k+=x.k;pr+=x.pr;s+=x.is;h+=x.h?1:0}
+    for(const x of c){p+=priceOf(x);k+=x.k;pr+=x.pr;s+=x.is;h+=x.h?1:0}
     if(p>B||k>K||k<K*G.min||pr<Pm)continue;
     res.push({c,p,k,pr,s:s+G.wv*(k/K)+G.wp*(pr/Math.max(Pm,10))+G.wl*h*.5+(B-p)/B*.25});
   }
   res.sort((a,b)=>b.s-a.s);
   const pick=[],used=new Set();
   for(const t of res){if(!used.has(t.c[0].n)){used.add(t.c[0].n);pick.push(t)}if(pick.length==3)break}
-  pick.forEach(t=>{t.pk=t.sp=t.y=t.save=0;t.c.forEach(x=>{t.pk+=x.pk;t.sp+=x.sp;t.y+=x.y?1:0;t.save+=x.y?x.orig-x.p:0})});
-  cur=pick;render(pick,B,halal);
+  pick.forEach(t=>{t.pk=t.sp=t.y=t.save=0;t.c.forEach(x=>{const isY=!noYellow&&x.y;t.pk+=x.pk;t.sp+=x.sp;t.y+=isY?1:0;t.save+=isY?x.orig-x.p:0})});
+  cur=pick;render(pick,B,halal,noYellow);
 }
 
 // ---------- render ----------
 const NAMES=["เซตแนะนำอันดับ 1","เซตทางเลือกที่ 2","เซตทางเลือกที่ 3"];
 const TY={m:"มื้อหลัก",s:"ของเสริม",d:"เครื่องดื่ม"};
 function tip(t){const a=[];a.push(t.sp?"ใช้ช้อนส่วนตัว หรือรับช้อนแค่ 1 คันสำหรับทั้งเซต":"ทุกรายการทานได้ทันทีโดยไม่ต้องใช้ช้อน");if(t.c.length<=3)a.push("ถือกลับได้โดยไม่ต้องใช้ถุง");if(t.y)a.push(`ช่วยระบายสินค้าใกล้หมดอายุ ${t.y} ชิ้น`);return a.join(" · ")}
-function render(sets,B,halal){
-  const hb=halal?'<div class="halalbox">☪ โหมดฮาลาลคัดสินค้าที่ไม่มีหมูและไม่มีส่วนผสมเสี่ยงตามชื่อสินค้าเท่านั้น <b>ไม่ใช่การรับรอง</b> กรุณาตรวจตราฮาลาลบนบรรจุภัณฑ์ก่อนซื้อทุกครั้ง</div>':"";
+function render(sets,B,halal,noYellow){
+  const hb=halal?'<div class="halalbox">☪️ โหมดฮาลาลคัดสินค้าที่ไม่มีหมูและไม่มีส่วนผสมเสี่ยงตามชื่อสินค้าเท่านั้น <b>ไม่ใช่การรับรอง</b> กรุณาตรวจตราฮาลาลบนบรรจุภัณฑ์ก่อนซื้อทุกครั้ง</div>':"";
   if(!sets.length){$("out").innerHTML=hb+'<div class="card empty">ยังหาเซตที่ตรงเงื่อนไขไม่ได้<br>ลองเพิ่มงบ เพิ่มแคลอรี หรือลดเป้าโปรตีนดูนะ</div>';return}
   $("out").innerHTML=hb+'<div class="sets" style="margin-top:'+(halal?12:0)+'px">'+sets.map((t,i)=>`<div class="card set">
 <div class="hd"><div><span class="rank ${i==0?"best":""}">${i==0?"แนะนำ":"ทางเลือก"}</span><h3>${NAMES[i]}</h3></div><div class="price">${t.p}฿<small>เหลืองบ ${B-t.p} ฿ · ${t.c.length} รายการ</small></div></div>
 <div class="meter" title="ใช้งบไป ${Math.round(t.p/B*100)}%"><i style="width:${Math.min(100,Math.round(t.p/B*100))}%"></i></div>
 <div class="stats"><div><b>${t.k}</b>kcal</div><div><b>${t.pr}g</b>โปรตีน</div><div><b>${t.pk}</b>ชิ้นพลาสติก</div><div><b>${t.y}</b>ป้ายเหลือง</div></div>
-${t.c.map(x=>`<div class="item"><span><span class="tag tt">${TY[x.t]}</span>${x.n}${x.y?'<span class="tag ty">ป้ายเหลือง</span>':""}${x.e?'<span class="tag te">ลดบรรจุภัณฑ์</span>':""}${x.h?'<span class="tag th">สุขภาพ</span>':""}${halal?'<span class="tag tl">ตรวจตราฮาลาล</span>':""}<span class="sub">พลังงาน ${x.k} kcal · โปรตีน ${x.pr} g</span></span><span>${x.y?`<span class="old">${x.orig}</span>`:""}${x.p}฿</span></div>`).join("")}
+${t.c.map(x=>{const isY=!noYellow&&x.y,px=noYellow?x.orig:x.p;return`<div class="item"><span><span class="tag tt">${TY[x.t]}</span>${x.n}${isY?'<span class="tag ty">ป้ายเหลือง</span>':""}${x.e?'<span class="tag te">ลดบรรจุภัณฑ์</span>':""}${x.h?'<span class="tag th">สุขภาพ</span>':""}${halal?'<span class="tag tl">ตรวจตราฮาลาล</span>':""}<span class="sub">พลังงาน ${x.k} kcal · โปรตีน ${x.pr} g</span></span><span>${isY?`<span class="old">${x.orig}</span>`:""}${px}฿</span></div>`}).join("")}
 ${t.save?`<div class="save">ประหยัดจากป้ายเหลืองได้ ${t.save} ฿</div>`:""}
 <div class="eco"><b>ทานแบบรักษ์โลก:</b> ${tip(t)}
 <label><input type="checkbox"> ไม่รับถุง${t.sp?" และช้อนส้อม":""} (ช่วยลดขยะพลาสติกได้ ${1+t.sp} ชิ้น)</label></div>
@@ -405,8 +407,8 @@ ${t.save?`<div class="save">ประหยัดจากป้ายเหล�
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),1800)}
 $("out").onclick=e=>{
   const b=e.target.closest("[data-copy]");if(!b)return;
-  const t=cur[+b.dataset.copy];
-  const txt=`KooJai ${NAMES[+b.dataset.copy]}\n`+t.c.map(x=>`• ${x.n} ${x.p}฿`).join("\n")+`\nรวม ${t.p}฿ · ${t.k} kcal · โปรตีน ${t.pr} g`;
+  const t=cur[+b.dataset.copy],noYellow=st.prefs.has("noyellow");
+  const txt=`KooJai ${NAMES[+b.dataset.copy]}\n`+t.c.map(x=>`• ${x.n} ${noYellow?x.orig:x.p}฿`).join("\n")+`\nรวม ${t.p}฿ · ${t.k} kcal · โปรตีน ${t.pr} g`;
   const ok=()=>toast("คัดลอกรายการแล้ว"),fb=()=>{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(_){toast("คัดลอกไม่สำเร็จ")}a.remove()};
   navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,fb):fb();
 };
